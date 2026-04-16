@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: sleepy-thompson-3efa40fb05-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-b19ae7-coll-30a9a242c1ea4137988e178cddd2a7ce/ # e.g. /infallible-naveen-... sleepy-thompson-3efa40fb05/
+  scaleTargetRef:
+    name: sleepy-thompson-3efa40fb05-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: sleepy-thompson-3efa40fb05-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
